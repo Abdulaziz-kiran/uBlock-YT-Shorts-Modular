@@ -24,7 +24,7 @@ Copy a preset URL below → open **uBlock Origin Dashboard → Filter lists → 
 | **Homepage + Sidebar** | Homepage, Sidebar button | Subscriptions, Channels, Search, Watch | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/lists/home-and-sidebar.txt` |
 | **Keep Subs & Channels** | Homepage, Sidebar, Watch, Search, Notifications | Subscriptions, Channels | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/lists/keep-subs-and-channels.txt` |
 | **All Desktop** | All desktop views (`www.youtube.com`) | Mobile web | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/lists/desktop-all.txt` |
-| **Desktop + Mobile (All)** | Desktop + Mobile web (`m.youtube.com`) | Watch History | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/lists/all.txt` |
+| **Desktop + Mobile (All)** | Desktop + Mobile web (`m.youtube.com`) | Desktop Watch History | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/lists/all.txt` |
 
 ---
 
@@ -41,7 +41,7 @@ Want individual checkboxes inside uBlock Origin so you can turn each area on/off
 | `channels` | Channel Pages (`ytd-browse[page-subtype="channels"]`) | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/modules/channels.txt` |
 | `search` | Search Results (`ytd-search`) | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/modules/search.txt` |
 | `notifications` | Notification Bell Dropdown | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/modules/notifications.txt` |
-| `mobile` | Mobile Web (`m.youtube.com`, all except History) | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/modules/mobile.txt` |
+| `mobile` | Mobile Web (`m.youtube.com`) | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/modules/mobile.txt` |
 | `mobile-home` | Mobile Web Homepage only (`:matches-path`) | `https://raw.githubusercontent.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/main/modules/mobile-home.txt` |
 
 ---

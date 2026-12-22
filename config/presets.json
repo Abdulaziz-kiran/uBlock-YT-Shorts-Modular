@@ -37,6 +37,8 @@
         "ytd-watch-flexy",
         "ytd-watch-grid",
         "ytd-guide-entry-renderer",
+        "ytd-mini-guide-entry-renderer",
+        "ytd-notification-renderer",
         "m.youtube.com"
       ]
     },

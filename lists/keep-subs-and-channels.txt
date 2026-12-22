@@ -1,7 +1,7 @@
 ! Title: YouTube Shorts Modular — Everywhere Except Subscriptions & Channels
 ! Description: Hides Shorts on Homepage, Sidebar, Watch, Search, and Notifications, while keeping Subscriptions and Channel pages untouched.
-! Version: 2026.12.22
-! Last modified: 2026-12-22 17:16 UTC
+! Version: 2026.12.22.1
+! Last modified: 2026-12-22 17:49 UTC
 ! Expires: 3 days
 ! Homepage: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular
 ! License: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/blob/main/LICENSE
@@ -40,8 +40,8 @@ www.youtube.com##ytd-watch-flexy ytd-compact-video-renderer:has(a[href^="/shorts
 www.youtube.com##ytd-watch-grid ytd-compact-video-renderer:has(a[href^="/shorts/"])
 www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(a[href^="/shorts/"])
 www.youtube.com##ytd-watch-grid yt-lockup-view-model:has(a[href^="/shorts/"])
-www.youtube.com##ytd-watch-flexy .ytp-videowall-still:has(a[href^="/shorts/"])
-www.youtube.com##ytd-watch-grid .ytp-videowall-still:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-flexy a.ytp-videowall-still[href*="/shorts/"]
+www.youtube.com##ytd-watch-grid a.ytp-videowall-still[href*="/shorts/"]
 www.youtube.com##ytd-watch-flexy ytd-reel-shelf-renderer:has(#title:has-text(/(^| )Shorts.?Remix.*$/i))
 www.youtube.com##ytd-watch-flexy ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
 www.youtube.com##ytd-watch-grid ytd-reel-shelf-renderer:has(#title:has-text(/(^| )Shorts.?Remix.*$/i))

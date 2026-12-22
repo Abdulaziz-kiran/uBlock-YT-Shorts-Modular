@@ -184,19 +184,27 @@ def classify_desktop_selector(selector: str) -> Optional[List[str]]:
     return None
 
 
+def is_known_history_exclusion(matches_path: Optional[str]) -> bool:
+    """Return True if :matches-path(...) is the standard upstream history exclusion."""
+    if not matches_path:
+        return True
+    compact = matches_path.replace(" ", "")
+    return compact in (
+        r":matches-path(/^(?!\/feed\/history).*$/)",
+        r":matches-path(/^(?!\/feed\/history).*/)",
+    )
+
+
 def scope_desktop_selector(selector: str, scopes: Sequence[str]) -> List[str]:
     """Prefix a desktop selector with each module scope unless already scoped."""
     sel = selector.strip()
     if not scopes:
         return [f"www.youtube.com##{sel}"]
 
-    out: List[str] = []
-    for scope in scopes:
-        if sel == scope or sel.startswith(f"{scope} "):
-            out.append(f"www.youtube.com##{sel}")
-        else:
-            out.append(f"www.youtube.com##{scope} {sel}")
-    return out
+    if any(sel == sc or sel.startswith(f"{sc} ") for sc in scopes):
+        return [f"www.youtube.com##{sel}"]
+
+    return [f"www.youtube.com##{scope} {sel}" for scope in scopes]
 
 
 def classify_mobile_rule(
@@ -352,14 +360,24 @@ def build_all(
 
             parts = split_top_level_selectors(parsed.selector)
             for part in parts:
+                mobile = is_mobile_selector(parsed.domain, part)
+                norm_domain = "m.youtube.com" if mobile else "www.youtube.com"
+                override_key = normalize_rule_key(norm_domain, part)
+                raw_override_key = normalize_rule_key(parsed.domain, part)
+                explicit_targets = overrides.get(override_key) or overrides.get(raw_override_key)
+
+                # Explicit ignore must short-circuit before syntax/upward triage to avoid infinite issue loops
+                if explicit_targets == ["ignore"]:
+                    continue
+
                 if check_balanced(part) or check_upward_safety(part):
                     # Skip malformed or unsafe upward rules and flag for triage
-                    sig = rule_signature(parsed.domain, part)
+                    sig = rule_signature(norm_domain, part)
                     unknown_by_sig.setdefault(
                         sig,
                         {
                             "signature": sig,
-                            "domain": parsed.domain,
+                            "domain": norm_domain,
                             "selector": part,
                             "reason": "syntax_or_unsafe_upward",
                             "sources": [],
@@ -370,20 +388,15 @@ def build_all(
                     continue
 
                 parsed_count += 1
-                mobile = is_mobile_selector(parsed.domain, part)
-                norm_domain = "m.youtube.com" if mobile else "www.youtube.com"
-                override_key = normalize_rule_key(norm_domain, part)
 
-                if override_key in overrides:
-                    targets = overrides[override_key]
-                    if targets == ["ignore"]:
-                        continue
-                    for mod_id in targets:
+                if explicit_targets is not None:
+                    for mod_id in explicit_targets:
                         if mod_id not in module_defs:
                             raise ValueError(
                                 f"Unknown module '{mod_id}' in rule_overrides.json for {override_key}"
                             )
-                        if mobile:
+                        target_is_mobile = module_defs[mod_id]["platform"] == "mobile"
+                        if target_is_mobile:
                             prefix = (
                                 MOBILE_HOME_PREFIX
                                 if mod_id == "mobile-home"
@@ -401,6 +414,23 @@ def build_all(
                     for mod_id, rules in mapped.items():
                         module_rules[mod_id].extend(rules)
                 else:
+                    # Do not blindly strip non-history page-specific :matches-path() on desktop
+                    if parsed.matches_path and not is_known_history_exclusion(parsed.matches_path):
+                        sig = rule_signature(norm_domain, f"{parsed.matches_path}{part}")
+                        unknown_by_sig.setdefault(
+                            sig,
+                            {
+                                "signature": sig,
+                                "domain": norm_domain,
+                                "selector": f"{parsed.matches_path}{part}",
+                                "reason": "scoped_matches_path",
+                                "sources": [],
+                            },
+                        )
+                        if upstream["id"] not in unknown_by_sig[sig]["sources"]:
+                            unknown_by_sig[sig]["sources"].append(upstream["id"])
+                        continue
+
                     targets = classify_desktop_selector(part)
                     if not targets:
                         sig = rule_signature(norm_domain, part)

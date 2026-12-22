@@ -80,6 +80,13 @@ class TestClassificationAndScoping(unittest.TestCase):
             ['www.youtube.com##ytd-search grid-shelf-view-model:has(a[href^="/shorts/"])'],
         )
 
+    def test_scope_desktop_selector_multi_scope_no_nested_containers(self) -> None:
+        out = scope_desktop_selector(
+            "ytd-watch-flexy ytd-reel-shelf-renderer",
+            ["ytd-watch-flexy", "ytd-watch-grid"],
+        )
+        self.assertEqual(out, ["www.youtube.com##ytd-watch-flexy ytd-reel-shelf-renderer"])
+
 
 class TestPipelineEndToEnd(unittest.TestCase):
     def _make_temp_repo(self) -> Path:
@@ -149,6 +156,45 @@ class TestPipelineEndToEnd(unittest.TestCase):
             )
             errs = validate_repo(tmp)
             self.assertTrue(any("must start with module scope" in e for e in errs))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_ignore_override_breaks_unsafe_upward_loop_and_scoped_matches_path_triages(self) -> None:
+        tmp = self._make_temp_repo()
+        try:
+            cache_file = tmp / "upstream-cache" / "gijsdev.txt"
+            cache_file.write_text(
+                cache_file.read_text(encoding="utf-8")
+                + "\n"
+                + "www.youtube.com##ytd-rich-item-renderer:upward(3)\n"
+                + r"www.youtube.com##:matches-path(/^\/feed\/subscriptions/)ytd-rich-item-renderer"
+                + "\n"
+                + "www.youtube.com##.custom-mobile-only-shorts-banner\n",
+                encoding="utf-8",
+            )
+            overrides_path = tmp / "config" / "rule_overrides.json"
+            overrides_path.write_text(
+                json.dumps(
+                    {
+                        "overrides": {
+                            "www.youtube.com##ytd-rich-item-renderer:upward(3)": ["ignore"],
+                            "www.youtube.com##ytd-brand-new-shorts-widget-2027": ["ignore"],
+                            "www.youtube.com##.custom-mobile-only-shorts-banner": ["mobile"],
+                        }
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+            res = build_all(tmp, offline=True)
+            # Only the non-history desktop :matches-path rule should land in triage
+            self.assertEqual(res["unknown_count"], 1)
+            self.assertEqual(res["unknown_rules"][0]["reason"], "scoped_matches_path")
+            # Cross-platform override must emit m.youtube.com## and pass validation
+            mobile_txt = (tmp / "modules" / "mobile.txt").read_text(encoding="utf-8")
+            self.assertIn("m.youtube.com##.custom-mobile-only-shorts-banner", mobile_txt)
+            self.assertEqual(validate_repo(tmp), [])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

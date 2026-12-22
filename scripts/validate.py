@@ -41,6 +41,7 @@ MUST_BE_SCOPED_ROOTS = (
     "grid-shelf-view-model",
     "ytd-compact-video-renderer",
     "yt-lockup-view-model",
+    "a.ytp-videowall-still",
     ".ytp-videowall-still",
 )
 

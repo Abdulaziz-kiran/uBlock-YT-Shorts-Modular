@@ -59,8 +59,8 @@
         "www.youtube.com##ytd-watch-grid ytd-compact-video-renderer:has(a[href^=\"/shorts/\"])",
         "www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(a[href^=\"/shorts/\"])",
         "www.youtube.com##ytd-watch-grid yt-lockup-view-model:has(a[href^=\"/shorts/\"])",
-        "www.youtube.com##ytd-watch-flexy .ytp-videowall-still:has(a[href^=\"/shorts/\"])",
-        "www.youtube.com##ytd-watch-grid .ytp-videowall-still:has(a[href^=\"/shorts/\"])"
+        "www.youtube.com##ytd-watch-flexy a.ytp-videowall-still[href*=\"/shorts/\"]",
+        "www.youtube.com##ytd-watch-grid a.ytp-videowall-still[href*=\"/shorts/\"]"
       ]
     },
     "subscriptions": {
@@ -130,7 +130,7 @@
     "mobile": {
       "title": "YouTube Shorts Modular — Mobile (All)",
       "short_name": "Mobile (All)",
-      "description": "Hides YouTube Shorts elements across m.youtube.com (except Watch History).",
+      "description": "Hides YouTube Shorts elements across m.youtube.com.",
       "platform": "mobile",
       "domain": "m.youtube.com",
       "scopes": [],
