@@ -1,0 +1,121 @@
+{
+  "presets": [
+    {
+      "id": "home-sidebar-watch",
+      "title": "YouTube Shorts Modular — Home + Sidebar + Watch",
+      "short_name": "Home + Sidebar + Watch",
+      "badge": "Recommended",
+      "description": "Hides Shorts on the Homepage, Sidebar, and Watch Page while keeping Subscriptions, Channel pages, and Search untouched.",
+      "modules": [
+        "home",
+        "sidebar",
+        "watch"
+      ],
+      "forbidden_tokens": [
+        "page-subtype=\"subscriptions\"",
+        "page-subtype=\"channels\"",
+        "yt-tab-shape",
+        "ytd-search",
+        "ytd-notification-renderer",
+        "m.youtube.com"
+      ]
+    },
+    {
+      "id": "home-only",
+      "title": "YouTube Shorts Modular — Homepage Only",
+      "short_name": "Homepage Only",
+      "badge": "Minimal",
+      "description": "Hides Shorts strictly on the desktop Homepage. Sidebar, Subscriptions, Channels, Search, and Watch pages stay intact.",
+      "modules": [
+        "home"
+      ],
+      "forbidden_tokens": [
+        "page-subtype=\"subscriptions\"",
+        "page-subtype=\"channels\"",
+        "yt-tab-shape",
+        "ytd-search",
+        "ytd-watch-flexy",
+        "ytd-watch-grid",
+        "ytd-guide-entry-renderer",
+        "m.youtube.com"
+      ]
+    },
+    {
+      "id": "home-and-sidebar",
+      "title": "YouTube Shorts Modular — Homepage + Sidebar",
+      "short_name": "Homepage + Sidebar",
+      "badge": "Popular",
+      "description": "Hides Shorts on the Homepage and removes the Shorts sidebar button, keeping Subscriptions, Channels, Search, and Watch untouched.",
+      "modules": [
+        "home",
+        "sidebar"
+      ],
+      "forbidden_tokens": [
+        "page-subtype=\"subscriptions\"",
+        "page-subtype=\"channels\"",
+        "yt-tab-shape",
+        "ytd-search",
+        "ytd-watch-flexy",
+        "ytd-watch-grid",
+        "m.youtube.com"
+      ]
+    },
+    {
+      "id": "keep-subs-and-channels",
+      "title": "YouTube Shorts Modular — Everywhere Except Subscriptions & Channels",
+      "short_name": "Keep Subs & Channels",
+      "badge": "Focused",
+      "description": "Hides Shorts on Homepage, Sidebar, Watch, Search, and Notifications, while keeping Subscriptions and Channel pages untouched.",
+      "modules": [
+        "home",
+        "sidebar",
+        "watch",
+        "search",
+        "notifications"
+      ],
+      "forbidden_tokens": [
+        "page-subtype=\"subscriptions\"",
+        "page-subtype=\"channels\"",
+        "yt-tab-shape",
+        "m.youtube.com"
+      ]
+    },
+    {
+      "id": "desktop-all",
+      "title": "YouTube Shorts Modular — All Desktop",
+      "short_name": "All Desktop",
+      "badge": "Complete",
+      "description": "Hides YouTube Shorts across all desktop views (Homepage, Sidebar, Watch, Subscriptions, Channels, Search, Notifications).",
+      "modules": [
+        "home",
+        "sidebar",
+        "watch",
+        "subscriptions",
+        "channels",
+        "search",
+        "notifications"
+      ],
+      "forbidden_tokens": [
+        "m.youtube.com"
+      ]
+    },
+    {
+      "id": "all",
+      "title": "YouTube Shorts Modular — Desktop + Mobile (All)",
+      "short_name": "Desktop + Mobile",
+      "badge": "Full",
+      "description": "Hides YouTube Shorts across both desktop (www.youtube.com) and mobile web (m.youtube.com).",
+      "modules": [
+        "home",
+        "sidebar",
+        "watch",
+        "subscriptions",
+        "channels",
+        "search",
+        "notifications",
+        "mobile"
+      ],
+      "forbidden_tokens": []
+    }
+  ]
+}

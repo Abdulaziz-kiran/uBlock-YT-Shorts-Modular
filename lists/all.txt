@@ -1,0 +1,106 @@
+! Title: YouTube Shorts Modular — Desktop + Mobile (All)
+! Description: Hides YouTube Shorts across both desktop (www.youtube.com) and mobile web (m.youtube.com).
+! Version: 2026.12.22
+! Last modified: 2026-12-22 17:16 UTC
+! Expires: 3 days
+! Homepage: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular
+! License: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/blob/main/LICENSE
+
+! === Homepage ===
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer[is-shorts]
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model)
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model-v2)
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"])
+www.youtube.com##ytd-browse[page-subtype="home"] yt-chip-cloud-chip-renderer:has-text(/^Shorts$/i)
+www.youtube.com##ytd-browse[page-subtype="home"] yt-chip-cloud-chip-renderer:has(*:has-text(/^Shorts$/i))
+www.youtube.com##ytd-browse[page-subtype="home"] yt-chip-cloud-chip-renderer:has(.ytChipShapeInactive:has-text(/^Shorts$/i))
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-item-renderer[rendered-from-rich-grid] ytm-shorts-lockup-view-model:upward(ytd-rich-item-renderer[rendered-from-rich-grid])
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(#title:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer[is-shorts]:upward(ytd-rich-section-renderer)
+
+! === Sidebar Button ===
+www.youtube.com##ytd-guide-entry-renderer:has(a[title="Shorts"])
+www.youtube.com##ytd-mini-guide-entry-renderer:has(a[title="Shorts"])
+www.youtube.com##ytd-guide-entry-renderer:has(.ytd-guide-entry-renderer[title="Shorts"])
+www.youtube.com##ytd-guide-entry-renderer:has(yt-formatted-string:has-text(/^Shorts$/i))
+www.youtube.com##ytd-mini-guide-entry-renderer:has(.title:has-text(/^Shorts$/i))
+www.youtube.com##ytd-mini-guide-entry-renderer:has(.ytd-mini-guide-entry-renderer[title="Shorts"])
+
+! === Watch Page ===
+www.youtube.com##ytd-watch-flexy ytd-reel-shelf-renderer
+www.youtube.com##ytd-watch-grid ytd-reel-shelf-renderer
+www.youtube.com##ytd-watch-flexy grid-shelf-view-model:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-grid grid-shelf-view-model:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-flexy ytd-compact-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-grid ytd-compact-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-grid yt-lockup-view-model:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-flexy .ytp-videowall-still:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-grid .ytp-videowall-still:has(a[href^="/shorts/"])
+www.youtube.com##ytd-watch-flexy ytd-reel-shelf-renderer:has(#title:has-text(/(^| )Shorts.?Remix.*$/i))
+www.youtube.com##ytd-watch-flexy ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-watch-grid ytd-reel-shelf-renderer:has(#title:has-text(/(^| )Shorts.?Remix.*$/i))
+www.youtube.com##ytd-watch-grid ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
+
+! === Subscriptions ===
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts]
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer[rendered-from-rich-grid] ytm-shorts-lockup-view-model:upward(ytd-rich-item-renderer[rendered-from-rich-grid])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(#title:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts]:upward(ytd-rich-section-renderer)
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]:upward(ytd-video-renderer)
+
+! === Channel Pages ===
+www.youtube.com##ytd-browse[page-subtype="channels"] yt-tab-shape[tab-title="Shorts"]
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-reel-shelf-renderer
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-rich-shelf-renderer[is-shorts]
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+www.youtube.com##ytd-browse[page-subtype="channels"] yt-tab-shape:has-text(/^Shorts$/)
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-rich-item-renderer[rendered-from-rich-grid] ytm-shorts-lockup-view-model:upward(ytd-rich-item-renderer[rendered-from-rich-grid])
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-rich-section-renderer:has(#title:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-rich-section-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-rich-shelf-renderer[is-shorts]:upward(ytd-rich-section-renderer)
+www.youtube.com##ytd-browse[page-subtype="channels"] ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]:upward(ytd-video-renderer)
+
+! === Search Results ===
+www.youtube.com##ytd-search grid-shelf-view-model:has(a[href^="/shorts/"])
+www.youtube.com##ytd-search ytd-reel-shelf-renderer
+www.youtube.com##ytd-search ytd-video-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-search yt-chip-cloud-chip-renderer:has-text(/^Shorts$/i)
+www.youtube.com##ytd-search yt-chip-cloud-chip-renderer:has(*:has-text(/^Shorts$/i))
+www.youtube.com##ytd-search yt-chip-cloud-chip-renderer:has(.ytChipShapeInactive:has-text(/^Shorts$/i))
+www.youtube.com##ytd-search ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-search ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]:upward(ytd-video-renderer)
+www.youtube.com##ytd-search ytm-shorts-lockup-view-model-v2:upward(grid-shelf-view-model)
+
+! === Notifications ===
+www.youtube.com##ytd-notification-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-notification-renderer:has(> a[href^="/shorts/"])
+
+! === Mobile (All) ===
+m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
+m.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytm-reel-shelf-renderer
+m.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytm-reel-shelf-renderer.item:has(.reel-shelf-title-wrapper .yt-core-attributed-string:has-text(/(^| )Shorts( |$)/i))
+m.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytm-rich-section-renderer:has(.yt-core-attributed-string:has-text(/(^| )Shorts( |$)/i))
+m.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytm-shorts-lockup-view-model:upward(ytm-rich-section-renderer)
+m.youtube.com##grid-shelf-view-model:has(ytm-shorts-lockup-view-model)
+m.youtube.com##yt-tab-shape:has-text(/^Shorts$/)
+m.youtube.com##yt-tab-shape[tab-title="Shorts"]
+m.youtube.com##ytm-chip-cloud-chip-renderer:has(.yt-core-attributed-string:has-text(/^Shorts$/i))
+m.youtube.com##ytm-chip-cloud-chip-renderer:has([aria-label="Shorts"])
+m.youtube.com##ytm-reel-shelf-renderer:has(.reel-shelf-title-wrapper .yt-core-attributed-string:has-text(/(^| )Shorts.?Remix.*$/i))
+m.youtube.com##ytm-reel-shelf-renderer:has(ytm-shorts-lockup-view-model)
+m.youtube.com##ytm-shorts-lockup-view-model:upward(grid-shelf-view-model)
+m.youtube.com##ytm-thumbnail-overlay-time-status-renderer[data-style="SHORTS"]:upward(ytm-video-with-context-renderer)
+m.youtube.com##ytm-video-with-context-renderer:has(.big-shorts-singleton)

@@ -1,0 +1,26 @@
+{
+  "upstreams": [
+    {
+      "id": "gijsdev",
+      "repo": "gijsdev/ublock-hide-yt-shorts",
+      "url": "https://raw.githubusercontent.com/gijsdev/ublock-hide-yt-shorts/master/list.txt",
+      "license": "MIT",
+      "min_rules": 8
+    },
+    {
+      "id": "i5heu",
+      "repo": "i5heu/ublock-hide-yt-shorts",
+      "url": "https://raw.githubusercontent.com/i5heu/ublock-hide-yt-shorts/master/list.txt",
+      "license": "MIT",
+      "min_rules": 10
+    },
+    {
+      "id": "harren06",
+      "repo": "Harren06/ublock-yt-shorts",
+      "url": "https://raw.githubusercontent.com/Harren06/ublock-yt-shorts/main/list.txt",
+      "license": "MIT",
+      "min_rules": 8
+    }
+  ],
+  "max_rule_drop_ratio": 0.30
+}

@@ -1,0 +1,15 @@
+! Title: YouTube Shorts Modular — Sidebar Button
+! Description: Hides the Shorts navigation button from both the expanded and collapsed (mini) desktop sidebar.
+! Version: 2026.12.22
+! Last modified: 2026-12-22 17:16 UTC
+! Expires: 3 days
+! Homepage: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular
+! License: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/blob/main/LICENSE
+
+! === Sidebar Button ===
+www.youtube.com##ytd-guide-entry-renderer:has(a[title="Shorts"])
+www.youtube.com##ytd-mini-guide-entry-renderer:has(a[title="Shorts"])
+www.youtube.com##ytd-guide-entry-renderer:has(.ytd-guide-entry-renderer[title="Shorts"])
+www.youtube.com##ytd-guide-entry-renderer:has(yt-formatted-string:has-text(/^Shorts$/i))
+www.youtube.com##ytd-mini-guide-entry-renderer:has(.title:has-text(/^Shorts$/i))
+www.youtube.com##ytd-mini-guide-entry-renderer:has(.ytd-mini-guide-entry-renderer[title="Shorts"])

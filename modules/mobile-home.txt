@@ -1,0 +1,17 @@
+! Title: YouTube Shorts Modular — Mobile Homepage Only
+! Description: Hides YouTube Shorts shelves and category chips ONLY on the m.youtube.com homepage (uses :matches-path).
+! Version: 2026.12.22
+! Last modified: 2026-12-22 17:16 UTC
+! Expires: 3 days
+! Homepage: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular
+! License: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/blob/main/LICENSE
+
+! === Mobile Homepage Only ===
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-reel-shelf-renderer
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-shorts-lockup-view-model:upward(ytm-rich-section-renderer)
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-chip-cloud-chip-renderer:has(.yt-core-attributed-string:has-text(/^Shorts$/i))
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-chip-cloud-chip-renderer:has([aria-label="Shorts"])
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-reel-shelf-renderer.item:has(.reel-shelf-title-wrapper .yt-core-attributed-string:has-text(/(^| )Shorts( |$)/i))
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-reel-shelf-renderer:has(ytm-shorts-lockup-view-model)
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-rich-section-renderer:has(.yt-core-attributed-string:has-text(/(^| )Shorts( |$)/i))
+m.youtube.com##:matches-path(/^\/(\?.*)?$/)ytm-thumbnail-overlay-time-status-renderer[data-style="SHORTS"]:upward(ytm-video-with-context-renderer)

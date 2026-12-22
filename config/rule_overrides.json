@@ -1,0 +1,4 @@
+{
+  "_comment": "Explicit classification overrides for upstream rules. Keys are normalized 'domain##selector_body' strings (without :matches-path). Values are lists of target module IDs or ['ignore'].",
+  "overrides": {}
+}

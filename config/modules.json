@@ -1,0 +1,157 @@
+{
+  "repo": "Abdulaziz-kiran/uBlock-YT-Shorts-Modular",
+  "branch": "main",
+  "expires": "3 days",
+  "modules": {
+    "home": {
+      "title": "YouTube Shorts Modular — Homepage",
+      "short_name": "Homepage",
+      "description": "Hides YouTube Shorts shelves, inline grid cards, and the Shorts filter chip ONLY on the desktop Homepage.",
+      "platform": "desktop",
+      "domain": "www.youtube.com",
+      "scopes": [
+        "ytd-browse[page-subtype=\"home\"]"
+      ],
+      "base_rules": [
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-rich-section-renderer:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-rich-shelf-renderer[is-shorts]",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-reel-shelf-renderer",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-rich-item-renderer:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model)",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model-v2)",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style=\"SHORTS\"])",
+        "www.youtube.com##ytd-browse[page-subtype=\"home\"] yt-chip-cloud-chip-renderer:has-text(/^Shorts$/i)"
+      ]
+    },
+    "sidebar": {
+      "title": "YouTube Shorts Modular — Sidebar Button",
+      "short_name": "Sidebar Button",
+      "description": "Hides the Shorts navigation button from both the expanded and collapsed (mini) desktop sidebar.",
+      "platform": "desktop",
+      "domain": "www.youtube.com",
+      "scopes": [],
+      "allowed_root_prefixes": [
+        "ytd-guide-entry-renderer",
+        "ytd-mini-guide-entry-renderer"
+      ],
+      "base_rules": [
+        "www.youtube.com##ytd-guide-entry-renderer:has(a[title=\"Shorts\"])",
+        "www.youtube.com##ytd-mini-guide-entry-renderer:has(a[title=\"Shorts\"])"
+      ]
+    },
+    "watch": {
+      "title": "YouTube Shorts Modular — Watch Page",
+      "short_name": "Watch Page",
+      "description": "Hides Shorts shelves, Shorts Remix rows, and Shorts recommendations while watching a video (sidebar, description, and endscreen).",
+      "platform": "desktop",
+      "domain": "www.youtube.com",
+      "scopes": [
+        "ytd-watch-flexy",
+        "ytd-watch-grid"
+      ],
+      "base_rules": [
+        "www.youtube.com##ytd-watch-flexy ytd-reel-shelf-renderer",
+        "www.youtube.com##ytd-watch-grid ytd-reel-shelf-renderer",
+        "www.youtube.com##ytd-watch-flexy grid-shelf-view-model:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-watch-grid grid-shelf-view-model:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-watch-flexy ytd-compact-video-renderer:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-watch-grid ytd-compact-video-renderer:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-watch-flexy yt-lockup-view-model:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-watch-grid yt-lockup-view-model:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-watch-flexy .ytp-videowall-still:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-watch-grid .ytp-videowall-still:has(a[href^=\"/shorts/\"])"
+      ]
+    },
+    "subscriptions": {
+      "title": "YouTube Shorts Modular — Subscriptions",
+      "short_name": "Subscriptions",
+      "description": "Hides YouTube Shorts shelves and cards ONLY on the desktop Subscriptions feed.",
+      "platform": "desktop",
+      "domain": "www.youtube.com",
+      "scopes": [
+        "ytd-browse[page-subtype=\"subscriptions\"]"
+      ],
+      "base_rules": [
+        "www.youtube.com##ytd-browse[page-subtype=\"subscriptions\"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])",
+        "www.youtube.com##ytd-browse[page-subtype=\"subscriptions\"] ytd-rich-section-renderer:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-browse[page-subtype=\"subscriptions\"] ytd-rich-shelf-renderer[is-shorts]",
+        "www.youtube.com##ytd-browse[page-subtype=\"subscriptions\"] ytd-reel-shelf-renderer",
+        "www.youtube.com##ytd-browse[page-subtype=\"subscriptions\"] ytd-rich-item-renderer:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-browse[page-subtype=\"subscriptions\"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style=\"SHORTS\"])"
+      ]
+    },
+    "channels": {
+      "title": "YouTube Shorts Modular — Channel Pages",
+      "short_name": "Channel Pages",
+      "description": "Hides the Shorts tab and Shorts shelves/cards ONLY on YouTube channel pages.",
+      "platform": "desktop",
+      "domain": "www.youtube.com",
+      "scopes": [
+        "ytd-browse[page-subtype=\"channels\"]"
+      ],
+      "base_rules": [
+        "www.youtube.com##ytd-browse[page-subtype=\"channels\"] yt-tab-shape[tab-title=\"Shorts\"]",
+        "www.youtube.com##ytd-browse[page-subtype=\"channels\"] ytd-reel-shelf-renderer",
+        "www.youtube.com##ytd-browse[page-subtype=\"channels\"] ytd-rich-shelf-renderer[is-shorts]",
+        "www.youtube.com##ytd-browse[page-subtype=\"channels\"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])"
+      ]
+    },
+    "search": {
+      "title": "YouTube Shorts Modular — Search Results",
+      "short_name": "Search Results",
+      "description": "Hides Shorts shelves, individual Shorts results, and the Shorts filter chip ONLY on desktop Search pages.",
+      "platform": "desktop",
+      "domain": "www.youtube.com",
+      "scopes": [
+        "ytd-search"
+      ],
+      "base_rules": [
+        "www.youtube.com##ytd-search grid-shelf-view-model:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-search ytd-reel-shelf-renderer",
+        "www.youtube.com##ytd-search ytd-video-renderer:has(a[href^=\"/shorts/\"])",
+        "www.youtube.com##ytd-search yt-chip-cloud-chip-renderer:has-text(/^Shorts$/i)"
+      ]
+    },
+    "notifications": {
+      "title": "YouTube Shorts Modular — Notifications",
+      "short_name": "Notifications",
+      "description": "Hides Shorts entries inside the desktop YouTube notification bell dropdown.",
+      "platform": "desktop",
+      "domain": "www.youtube.com",
+      "scopes": [],
+      "allowed_root_prefixes": [
+        "ytd-notification-renderer"
+      ],
+      "base_rules": [
+        "www.youtube.com##ytd-notification-renderer:has(a[href^=\"/shorts/\"])"
+      ]
+    },
+    "mobile": {
+      "title": "YouTube Shorts Modular — Mobile (All)",
+      "short_name": "Mobile (All)",
+      "description": "Hides YouTube Shorts elements across m.youtube.com (except Watch History).",
+      "platform": "mobile",
+      "domain": "m.youtube.com",
+      "scopes": [],
+      "base_rules": [
+        "m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)",
+        "m.youtube.com##:matches-path(/^(?!\\/feed\\/history).*$/)ytm-reel-shelf-renderer"
+      ]
+    },
+    "mobile-home": {
+      "title": "YouTube Shorts Modular — Mobile Homepage Only",
+      "short_name": "Mobile Homepage Only",
+      "description": "Hides YouTube Shorts shelves and category chips ONLY on the m.youtube.com homepage (uses :matches-path).",
+      "platform": "mobile",
+      "domain": "m.youtube.com",
+      "scopes": [
+        ":matches-path(/^\\/(\\?.*)?$/)"
+      ],
+      "base_rules": [
+        "m.youtube.com##:matches-path(/^\\/(\\?.*)?$/)ytm-reel-shelf-renderer",
+        "m.youtube.com##:matches-path(/^\\/(\\?.*)?$/)ytm-shorts-lockup-view-model:upward(ytm-rich-section-renderer)"
+      ]
+    }
+  }
+}

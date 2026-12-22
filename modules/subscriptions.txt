@@ -1,0 +1,20 @@
+! Title: YouTube Shorts Modular — Subscriptions
+! Description: Hides YouTube Shorts shelves and cards ONLY on the desktop Subscriptions feed.
+! Version: 2026.12.22
+! Last modified: 2026-12-22 17:16 UTC
+! Expires: 3 days
+! Homepage: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular
+! License: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/blob/main/LICENSE
+
+! === Subscriptions ===
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts]
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer:has(.ytd-reel-shelf-renderer:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer[rendered-from-rich-grid] ytm-shorts-lockup-view-model:upward(ytd-rich-item-renderer[rendered-from-rich-grid])
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(#title:has-text(/(^| )Shorts( |$)/i))
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts]:upward(ytd-rich-section-renderer)
+www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]:upward(ytd-video-renderer)

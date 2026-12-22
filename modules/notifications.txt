@@ -1,0 +1,11 @@
+! Title: YouTube Shorts Modular — Notifications
+! Description: Hides Shorts entries inside the desktop YouTube notification bell dropdown.
+! Version: 2026.12.22
+! Last modified: 2026-12-22 17:16 UTC
+! Expires: 3 days
+! Homepage: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular
+! License: https://github.com/Abdulaziz-kiran/uBlock-YT-Shorts-Modular/blob/main/LICENSE
+
+! === Notifications ===
+www.youtube.com##ytd-notification-renderer:has(a[href^="/shorts/"])
+www.youtube.com##ytd-notification-renderer:has(> a[href^="/shorts/"])
